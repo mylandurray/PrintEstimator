@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Print Price Estimator</title>
+    <link rel="stylesheet" href="sales.css">
+</head>
+<body>
+<main class="page">
+    <header class="top">
+        <div>
+            <p class="eyebrow">Sales tools</p>
+            <h1>Print price estimator</h1>
+            <p class="lede">A quick ballpark for common digital print jobs. Prices exclude VAT and delivery.</p>
+        </div>
+    </header>
+    <p id="draftBanner" class="banner" hidden>Draft rates: these prices have not been signed off yet. Don't give them to customers.</p>
+
+    <nav class="products" id="products" aria-label="Product"></nav>
+
+    <div class="layout">
+        <form id="spec" class="card spec" autocomplete="off" onsubmit="return false">
+            <div class="row">
+                <label class="field">Quantity <span id="qtyHint" class="hint"></span>
+                    <input id="quantity" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="250">
+                </label>
+                <label class="field">Size
+                    <select id="size"></select>
+                </label>
+            </div>
+            <div class="row" id="customRow" hidden>
+                <label class="field">Width (mm)<input id="customWidth" type="number" min="10" max="900" step="1" value="210"></label>
+                <label class="field">Height (mm)<input id="customHeight" type="number" min="10" max="900" step="1" value="210"></label>
+            </div>
+
+            <div class="row" data-show="books">
+                <label class="field">Binding
+                    <select id="binding">
+                        <option value="saddle">Saddle stitched (stapled)</option>
+                        <option value="pur">PUR perfect bound</option>
+                        <option value="wiro">Wiro bound</option>
+                    </select>
+                </label>
+                <label class="field">Pages <span class="hint" id="pagesHint"></span>
+                    <input id="pages" type="number" min="1" max="2000" step="1" value="24">
+                </label>
+            </div>
+            <div class="row" data-show="documents">
+                <label class="field">Printed pages per set
+                    <input id="docPages" type="number" min="1" max="2000" step="1" value="10">
+                </label>
+                <label class="field">Finishing
+                    <select id="stapling"><option value="no">Collated, loose</option><option value="yes">Collated and stapled</option></select>
+                </label>
+            </div>
+            <div class="row" data-show="greetings">
+                <label class="field">Format
+                    <select id="cardFormat">
+                        <option value="foldWidth">Folded, side fold (portrait card)</option>
+                        <option value="foldHeight">Folded, top fold (landscape card)</option>
+                        <option value="flat">Flat, single panel</option>
+                    </select>
+                </label>
+            </div>
+
+            <label class="field" id="stockField"><span id="stockLabel">Paper</span>
+                <input id="stockFilter" type="search" placeholder="Filter, e.g. silk 350">
+                <select id="stock" size="6"></select>
+            </label>
+            <label class="field" data-show="books">Cover paper
+                <select id="coverStock"></select>
+            </label>
+
+            <div class="row">
+                <label class="field" id="printField"><span id="printLabel">Printing</span>
+                    <select id="print"><option value="Colour">Full colour</option><option value="BandW">Black only</option></select>
+                </label>
+                <label class="field" id="sidesField">Sides
+                    <select id="sides"><option value="2">Double-sided</option><option value="1">Single-sided</option></select>
+                </label>
+            </div>
+            <div class="row">
+                <label class="field" id="lamField">Lamination
+                    <select id="lamination"><option value="none">None</option><option value="single">One side</option><option value="double">Both sides</option></select>
+                </label>
+                <label class="field" data-show="flyers">Folding
+                    <select id="fold"><option value="no">None (flat)</option><option value="yes">Folded</option></select>
+                </label>
+                <label class="field" data-show="pur">Spine width (mm)
+                    <input id="spine" type="number" min="0" max="80" step="0.5" value="5">
+                </label>
+            </div>
+            <p id="specNote" class="note"></p>
+        </form>
+
+        <section class="card result" aria-live="polite">
+            <p class="eyebrow">Estimated price</p>
+            <p class="price" id="total">—</p>
+            <p class="unit" id="unit"></p>
+            <p class="error" id="error" hidden></p>
+            <p class="detail" id="detail"></p>
+            <ul class="warnings" id="warnings"></ul>
+            <h2>Price breaks</h2>
+            <table class="breaks"><thead><tr><th scope="col">Qty</th><th scope="col">Total</th><th scope="col">Each</th></tr></thead><tbody id="breaks"></tbody></table>
+            <button type="button" id="copy" class="button">Copy summary</button>
+            <p class="small" id="copied" aria-live="polite"></p>
+            <p class="small">Estimate only, not a quote. Ex VAT and delivery. Final price is confirmed by estimating after artwork and spec are checked. <span id="ratesDate"></span></p>
+        </section>
+    </div>
+</main>
+<script src="prices.js"></script>
+<script src="print-engine.js"></script>
+<script src="sales.js"></script>
+</body>
+</html>
